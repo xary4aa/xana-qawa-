@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خانە قاوا | Xana Qawa - Luxury Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-carpet: #5e0b0b;
+            --dark-velvet: #2e0505;
+            --gold: #d4af37;
+            --gold-bright: #ffdf00;
+            --cream: #f5efe6;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(212, 175, 55, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--dark-velvet);
+            color: var(--cream);
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ─── BACKGROUND TEXTURE ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ─── HERO SECTION ─── */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle, var(--red-carpet) 0%, var(--dark-velvet) 80%);
+            position: relative;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 15vw, 7rem);
+            color: var(--gold);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 5px;
+            font-size: 1.5rem;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .gold-line {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem 0;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        /* ─── SECTION STYLES ─── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✧';
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* ─── GRID & CARDS ─── */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .card-img-wrap {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.9);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .card-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-name-ku { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .card-name-en { font-family: 'Playfair Display'; color: var(--gold); font-size: 0.9rem; margin-bottom: 1.2rem; }
+        
+        .price-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-bright);
+            padding: 5px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--gold);
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: #000;
+            border-top: 1px solid var(--gold);
+        }
+
+        .footer-logo { font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .card-info { padding: 1rem; }
+            .card-name-ku { font-size: 1rem; }
+            .price-tag { font-size: 0.8rem; padding: 3px 10px; }
+            .hero h1 { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div style="color: var(--gold); letter-spacing: 3px;">EST. 2025</div>
+    <h1>خانە قاوە</h1>
+    <p>XANA QAWA</p>
+    <div class="gold-line"></div>
+    <div style="font-style: italic; opacity: 0.7;">Experience the Royal Taste</div>
+</header>
+
+<div class="container">
+    
+    <h2 class="section-title">خواردنەوە گەرمەکان</h2>
+    <div class="menu-grid">
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">سینگڵ ئێسپرێسۆ</div>
+                <div class="card-name-en">Single Espresso</div>
+                <div class="price-tag">٣,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">دەبڵ ئێسپرێسۆ</div>
+                <div class="card-name-en">Double Espresso</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">کۆفی لاتێ</div>
+                <div class="card-name-en">Coffee Latte</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">کاپوچینۆ</div>
+                <div class="card-name-en">Cappuccino</div>
+                <div class="price-tag">٥,٠٠٠ دینار</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">خواردنەوە ساردەکان</h2>
+    <div class="menu-grid">
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">ئایس ئەمێریکانۆ</div>
+                <div class="card-name-en">Ice Americano</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">ئایس شیکۆلات</div>
+                <div class="card-name-en">Ice Chocolate</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">ئایس لاتێ کارامێل</div>
+                <div class="card-name-en">Ice Latte Caramel</div>
+                <div class="price-tag">٥,٠٠٠ دینار</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">مۆکتێل و شەیک</h2>
+    <div class="menu-grid">
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1587888637140-849db0cf0a0e?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">مۆکتێلی بلوبێری</div>
+                <div class="card-name-en">Blueberry Mocktail</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400" class="card-img"></div>
+            <div class="card-info">
+                <div class="card-name-ku">شەیکی ڤانیلا</div>
+                <div class="card-name-en">Vanilla Shake</div>
+                <div class="price-tag">٤,٠٠٠ دینار</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-logo">XANA QAWA</div>
+    <p>بۆ هەمیشە لەگەڵ تامی ڕەسەنایەتی</p>
+    <div style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">Designed for Arya - 2026</div>
+</footer>
+
+</body>
+</html>
